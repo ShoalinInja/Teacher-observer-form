@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+/* Akanksha brand (from akanksha.org) */
+@theme {
+  --color-brand: #37473c; /* deep green: selected states, focus */
+  --color-brand-cyan: #58bcd4; /* section bars, highlights */
+  --color-brand-orange: #f6ac27; /* primary action, progress */
+  --color-brand-yellow: #fbda1d;
+  --color-soft-white: #f5f4f1; /* cards */
+  --color-sand: #d7d7cd; /* dividers */
+  --color-line: #8f8c84; /* input borders (3:1 contrast) */
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-instrument), var(--font-inter), system-ui, sans-serif;
 }

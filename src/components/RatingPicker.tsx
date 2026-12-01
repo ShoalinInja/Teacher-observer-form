@@ -19,7 +19,7 @@ export function RatingPicker({ id, field, value, suggested, error }: Props) {
       aria-describedby={error ? errorId : undefined}
       className="space-y-2"
     >
-      <legend className="flex w-full flex-wrap items-center justify-between gap-2 text-sm font-semibold text-gray-900">
+      <legend className="flex w-full flex-wrap items-center justify-between gap-2 text-sm font-semibold text-black">
         <span>Final rating</span>
         <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">
           Suggested: {suggested ? ratingLabel(suggested) : "mark every statement"}
@@ -30,8 +30,8 @@ export function RatingPicker({ id, field, value, suggested, error }: Props) {
           <label key={r.value} title={r.descriptor} className="relative flex">
             <input type="radio" value={r.value} {...field} className="peer sr-only" />
             <span
-              className={`flex min-h-11 w-full cursor-pointer flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center text-sm font-medium text-gray-800 peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo-600 ${
-                r.value === suggested ? "border-indigo-400 border-dashed" : "border-gray-300"
+              className={`flex min-h-11 w-full cursor-pointer flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center text-sm font-medium text-gray-800 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand ${
+                r.value === suggested ? "border-brand-cyan border-dashed" : "border-line"
               } ${error ? "border-red-500" : ""}`}
             >
               {r.label}

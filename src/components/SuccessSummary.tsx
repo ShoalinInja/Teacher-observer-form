@@ -1,6 +1,7 @@
 import { ALL_SUBDOMAINS, RUBRIC, ratingLabel } from "@/lib/rubric";
 import type { Observation } from "@/lib/schema";
 import { summarize } from "@/lib/scoring";
+import { Logo } from "./Logo";
 
 type Props = { data: Observation; onNew: () => void };
 
@@ -13,14 +14,15 @@ export function SuccessSummary({ data, onNew }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-8">
-      <div className="rounded-xl border border-green-300 bg-green-50 p-4" role="status">
-        <h1 className="text-lg font-bold text-green-900">Observation submitted</h1>
-        <p className="text-sm text-green-900">
+      <Logo className="h-12 w-auto" />
+      <div className="rounded-2xl bg-brand-cyan p-4 text-black" role="status">
+        <h1 className="font-display text-2xl">Observation submitted</h1>
+        <p className="text-sm">
           {data.teacherName} · {data.observationDate} · saved to the sheet.
         </p>
       </div>
 
-      <section className="rounded-xl border border-gray-200 bg-white p-4">
+      <section className="rounded-2xl bg-soft-white p-4">
         <h2 className="mb-3 font-semibold">Averages</h2>
         <dl className="grid grid-cols-5 gap-2 text-center text-sm">
           {RUBRIC.map((d) => (
@@ -31,7 +33,7 @@ export function SuccessSummary({ data, onNew }: Props) {
           ))}
           <div>
             <dt className="text-gray-600">Overall</dt>
-            <dd className="font-bold text-indigo-700">{fmt(summary.overallAvg)}</dd>
+            <dd className="font-bold text-brand">{fmt(summary.overallAvg)}</dd>
           </div>
         </dl>
         <p className="mt-2 text-xs text-gray-600">
@@ -39,9 +41,9 @@ export function SuccessSummary({ data, onNew }: Props) {
         </p>
       </section>
 
-      <section className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+      <section className="overflow-x-auto rounded-2xl bg-soft-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-gray-50 text-gray-700">
+          <thead className="bg-white text-gray-700">
             <tr>
               <th className="px-3 py-2">Sub-domain</th>
               <th className="px-3 py-2">Rating</th>
@@ -50,7 +52,7 @@ export function SuccessSummary({ data, onNew }: Props) {
           </thead>
           <tbody>
             {ALL_SUBDOMAINS.map((s) => (
-              <tr key={s.code} className="border-t border-gray-100">
+              <tr key={s.code} className="border-t border-sand">
                 <td className="px-3 py-2">
                   <span className="font-semibold">{s.code}</span> {s.title}
                 </td>
@@ -62,7 +64,7 @@ export function SuccessSummary({ data, onNew }: Props) {
         </table>
       </section>
 
-      <section className="space-y-3 rounded-xl border border-gray-200 bg-white p-4 text-sm">
+      <section className="space-y-3 rounded-2xl bg-soft-white p-4 text-sm">
         <div>
           <h2 className="font-semibold">Glows</h2>
           <p className="whitespace-pre-wrap text-gray-800">{data.glows}</p>
@@ -85,9 +87,9 @@ export function SuccessSummary({ data, onNew }: Props) {
       <button
         type="button"
         onClick={onNew}
-        className="min-h-12 w-full rounded-lg bg-indigo-600 px-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        className="min-h-12 w-full rounded-full border border-black bg-brand-orange px-6 font-bold text-black transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        Start new observation
+        Start new observation <span aria-hidden>→</span>
       </button>
     </main>
   );

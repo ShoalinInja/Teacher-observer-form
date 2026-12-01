@@ -25,7 +25,7 @@ const SAVE_DEBOUNCE_MS = 500;
 const TOTAL = ALL_SUBDOMAINS.length;
 
 const inputClass =
-  "block min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:outline-2 focus:outline-indigo-600 aria-[invalid=true]:border-red-600";
+  "block min-h-11 w-full rounded-lg border border-line bg-white px-3 py-2 text-base text-black focus:outline-2 focus:outline-brand aria-[invalid=true]:border-red-600";
 
 const a11y = (id: string, error?: string) => ({
   id,
@@ -36,7 +36,7 @@ const a11y = (id: string, error?: string) => ({
 function Field(props: { id: string; label: string; error?: string; optional?: boolean; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={props.id} className="mb-1 block text-sm font-medium text-gray-900">
+      <label htmlFor={props.id} className="mb-1 block text-sm font-medium text-black">
         {props.label}
         {props.optional && <span className="font-normal text-gray-500"> (optional)</span>}
       </label>
@@ -212,7 +212,7 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
       <ProgressHeader done={doneCount} total={TOTAL} domains={domainProgress} onJump={jumpTo} />
       <form noValidate onSubmit={(e) => handleSubmit(onSubmit, onInvalid)(e)} className="mx-auto max-w-3xl space-y-6 px-4 py-6">
         {restored && (
-          <div role="status" className="flex items-center justify-between gap-3 rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-900">
+          <div role="status" className="flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow/40 px-4 py-2 text-sm text-black">
             <span>Draft restored</span>
             <button type="button" onClick={startNew} className="min-h-11 px-2 font-semibold underline">
               Clear
@@ -220,8 +220,8 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
           </div>
         )}
 
-        <section aria-labelledby="details-heading" className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <h2 id="details-heading" className="text-lg font-bold text-gray-900">
+        <section aria-labelledby="details-heading" className="space-y-4 rounded-2xl bg-soft-white p-4">
+          <h2 id="details-heading" className="font-display text-xl text-black">
             Observation details
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -307,11 +307,11 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
             data-error={errors.observationType ? "true" : undefined}
             aria-describedby={errors.observationType ? "observationType-error" : undefined}
           >
-            <legend className="mb-1 text-sm font-medium text-gray-900">Observation type</legend>
+            <legend className="mb-1 text-sm font-medium text-black">Observation type</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {OBSERVATION_TYPES.map((t) => (
-                <label key={t} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-gray-300 px-3 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-indigo-600">
-                  <input type="radio" value={t} {...register("observationType")} className="h-4 w-4 accent-indigo-600" />
+                <label key={t} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line px-3 has-[:checked]:border-brand has-[:checked]:bg-brand-cyan/15 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand">
+                  <input type="radio" value={t} {...register("observationType")} className="h-4 w-4 accent-brand" />
                   <span className="text-sm">{t}</span>
                 </label>
               ))}
@@ -334,9 +334,9 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
                   aria-expanded={isOpen}
                   aria-controls={`domain-${d.code}-body`}
                   onClick={() => setCollapsed((c) => ({ ...c, [d.code]: isOpen }))}
-                  className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl bg-gray-900 px-4 py-2 text-left text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="flex min-h-11 w-full items-center justify-between gap-2 rounded-2xl bg-brand-cyan px-4 py-2 text-left text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
-                  <span className="font-bold">
+                  <span className="font-display text-lg">
                     {d.code} · {d.title}
                   </span>
                   <span aria-hidden className="text-sm">
@@ -354,8 +354,8 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
           );
         })}
 
-        <section aria-labelledby="feedback-heading" className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <h2 id="feedback-heading" className="text-lg font-bold text-gray-900">
+        <section aria-labelledby="feedback-heading" className="space-y-4 rounded-2xl bg-soft-white p-4">
+          <h2 id="feedback-heading" className="font-display text-xl text-black">
             Feedback
           </h2>
           <Field id="glows" label="Glows (strengths)" error={errors.glows?.message}>
@@ -396,12 +396,12 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 font-semibold text-white disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-black bg-brand-orange px-6 font-bold text-black transition active:scale-[0.98] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {isSubmitting && (
-              <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-black border-t-transparent" />
             )}
-            {isSubmitting ? "Submitting…" : "Submit observation"}
+            {isSubmitting ? "Submitting…" : <>Submit observation <span aria-hidden>→</span></>}
           </button>
         </div>
       </form>

@@ -17,7 +17,7 @@ type Props = {
 };
 
 const textareaClass =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base focus:outline-2 focus:outline-indigo-600";
+  "w-full rounded-lg border border-line bg-white px-3 py-2 text-base focus:outline-2 focus:outline-brand";
 
 function SubDomainCardImpl({ sub, control, register, setValue, getValues }: Props) {
   const base = `ratings.${sub.code}` as const;
@@ -46,14 +46,14 @@ function SubDomainCardImpl({ sub, control, register, setValue, getValues }: Prop
   const id = `sd-${sub.code}`;
 
   return (
-    <fieldset id={id} className="scroll-mt-32 space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+    <fieldset id={id} className="scroll-mt-32 space-y-4 rounded-2xl bg-soft-white p-4">
       <legend className="sr-only">
         {sub.code} {sub.title}
       </legend>
       <div aria-hidden className="flex items-start gap-2">
-        <span className="mt-0.5 rounded bg-gray-900 px-1.5 py-0.5 text-xs font-bold text-white">{sub.code}</span>
-        <h3 className="flex-1 font-semibold text-gray-900">{sub.title}</h3>
-        {sub.new && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">New</span>}
+        <span className="mt-0.5 rounded bg-brand px-1.5 py-0.5 text-xs font-bold text-white">{sub.code}</span>
+        <h3 className="flex-1 font-semibold text-black">{sub.title}</h3>
+        {sub.new && <span className="rounded bg-brand-yellow px-1.5 py-0.5 text-xs font-semibold text-black">New</span>}
       </div>
 
       {sub.statements.map((st) => (
@@ -61,8 +61,8 @@ function SubDomainCardImpl({ sub, control, register, setValue, getValues }: Prop
       ))}
 
       {sub.lookFors && (
-        <details className="rounded-lg bg-gray-50 px-3 text-sm text-gray-700">
-          <summary className="flex min-h-11 cursor-pointer items-center font-medium text-indigo-700">
+        <details className="rounded-lg bg-white px-3 text-sm text-gray-700">
+          <summary className="flex min-h-11 cursor-pointer items-center font-medium text-brand">
             Show examples
           </summary>
           <p className="pb-3">{sub.lookFors}</p>
@@ -70,7 +70,7 @@ function SubDomainCardImpl({ sub, control, register, setValue, getValues }: Prop
       )}
 
       <div>
-        <label htmlFor={`${id}-evidence`} className="mb-1 block text-sm font-medium text-gray-900">
+        <label htmlFor={`${id}-evidence`} className="mb-1 block text-sm font-medium text-black">
           Evidence <span className="font-normal text-gray-500">(what did the teacher/students say or do?)</span>
         </label>
         <textarea
@@ -92,7 +92,7 @@ function SubDomainCardImpl({ sub, control, register, setValue, getValues }: Prop
 
       {showOverride && (
         <div>
-          <label htmlFor={`${id}-override`} className="mb-1 block text-sm font-medium text-gray-900">
+          <label htmlFor={`${id}-override`} className="mb-1 block text-sm font-medium text-black">
             Reason for override <span className="font-normal text-gray-500">(optional)</span>
           </label>
           <textarea id={`${id}-override`} rows={2} className={textareaClass} {...register(`${base}.overrideReason`)} />
