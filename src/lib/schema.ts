@@ -24,13 +24,21 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const OPTIONAL_TIME_RE = /^(\d{2}:\d{2})?$/;
 
-export const emailError = (domains: string[]): string =>
-  domains.length === 1 && domains[0] === "gmail.com"
-    ? "Enter a valid Gmail address (name@gmail.com)"
-    : `Enter a valid email address (${domains.map((d) => "@" + d).join(", ")})`;
+const ANY_DOMAIN = "*";
 
+export const emailError = (domains: string[]): string => {
+  if (domains.includes(ANY_DOMAIN)) return "Enter a valid email address";
+  if (domains.length === 1 && domains[0] === "gmail.com") return "Enter a valid Gmail address (name@gmail.com)";
+  return `Enter a valid email address (${domains.map((d) => "@" + d).join(", ")})`;
+};
+
+/** "*" in the domain list accepts any valid email. */
 const isAllowedEmail = (v: string, domains: string[]) =>
-  EMAIL_RE.test(v) && domains.includes(v.split("@")[1]);
+  EMAIL_RE.test(v) && (domains.includes(ANY_DOMAIN) || domains.includes(v.split("@")[1]));
+
+/** Label for the email fields: "Gmail ID" when only Gmail is allowed, otherwise "email". */
+export const emailLabel = (domains: string[]): string =>
+  domains.length === 1 && domains[0] === "gmail.com" ? "Gmail ID" : "email";
 
 /** Enum that also accepts "" (unset) in the form, but rejects it on validation. */
 const requiredChoice = <T extends string>(values: readonly T[], message: string) =>

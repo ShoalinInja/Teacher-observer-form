@@ -55,7 +55,7 @@ npm run dev                  # http://localhost:3000
 |---|---|
 | `APPS_SCRIPT_URL` | The `/exec` URL from step 3 |
 | `APPS_SCRIPT_SECRET` | Same value as the `SECRET` Script Property |
-| `ALLOWED_EMAIL_DOMAINS` | Comma-separated, default `gmail.com`. Add a school domain later, e.g. `gmail.com,myschool.org` |
+| `ALLOWED_EMAIL_DOMAINS` | Comma-separated, default `gmail.com`, e.g. `gmail.com,yahoo.com,myschool.org`. Use `*` to accept any email address |
 
 To deploy, import the repo in Vercel and add the same three environment variables. Redeploy after changing any
 of them; the allowed domains are baked into the page at build time.

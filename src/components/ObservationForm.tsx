@@ -9,6 +9,7 @@ import {
   OBSERVATION_TYPES,
   SUBJECTS,
   blankForm,
+  emailLabel,
   makeSchema,
   todayIST,
   type FormValues,
@@ -79,6 +80,7 @@ function loadDraft(): FormValues | null {
 
 export default function ObservationForm({ allowedDomains }: { allowedDomains: string[] }) {
   const schema = useMemo(() => makeSchema(allowedDomains), [allowedDomains]);
+  const emailPlaceholder = `name@${allowedDomains[0] === "*" ? "example.com" : allowedDomains[0]}`;
   const { register, control, handleSubmit, reset, setValue, getValues, subscribe, formState } = useForm<
     FormValues,
     unknown,
@@ -226,12 +228,12 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
             <Field id="observerName" label="Observer name" error={errors.observerName?.message}>
               <input {...register("observerName")} {...a11y("observerName", errors.observerName?.message)} autoComplete="name" className={inputClass} />
             </Field>
-            <Field id="observerEmail" label="Observer Gmail ID" error={errors.observerEmail?.message}>
+            <Field id="observerEmail" label={`Observer ${emailLabel(allowedDomains)}`} error={errors.observerEmail?.message}>
               <input
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                placeholder="name@gmail.com"
+                placeholder={emailPlaceholder}
                 {...register("observerEmail")}
                 {...a11y("observerEmail", errors.observerEmail?.message)}
                 className={inputClass}
@@ -240,8 +242,8 @@ export default function ObservationForm({ allowedDomains }: { allowedDomains: st
             <Field id="teacherName" label="Teacher observed — name" error={errors.teacherName?.message}>
               <input {...register("teacherName")} {...a11y("teacherName", errors.teacherName?.message)} className={inputClass} />
             </Field>
-            <Field id="teacherEmail" label="Teacher Gmail ID" error={errors.teacherEmail?.message}>
-              <input type="email" inputMode="email" autoComplete="off" placeholder="name@gmail.com" {...register("teacherEmail")} {...a11y("teacherEmail", errors.teacherEmail?.message)} className={inputClass} />
+            <Field id="teacherEmail" label={`Teacher ${emailLabel(allowedDomains)}`} error={errors.teacherEmail?.message}>
+              <input type="email" inputMode="email" autoComplete="off" placeholder={emailPlaceholder} {...register("teacherEmail")} {...a11y("teacherEmail", errors.teacherEmail?.message)} className={inputClass} />
             </Field>
             <Field id="school" label="School / campus" error={errors.school?.message}>
               <input {...register("school")} {...a11y("school", errors.school?.message)} className={inputClass} />

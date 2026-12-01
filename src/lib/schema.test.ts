@@ -52,6 +52,12 @@ describe("observation schema", () => {
     expect(r.success).toBe(true);
   });
 
+  it("accepts any domain when the list contains *", () => {
+    const any = makeSchema(["*"]);
+    expect(any.safeParse({ ...validForm(), observerEmail: "a@yahoo.com", teacherEmail: "b@school.org" }).success).toBe(true);
+    expect(any.safeParse({ ...validForm(), observerEmail: "not-an-email" }).success).toBe(false);
+  });
+
   it("requires every sub-domain to have a rating or Not observed", () => {
     const f = validForm();
     f.ratings = { ...f.ratings, LI7: { ...f.ratings.LI7, finalRating: "" } };
